@@ -1,0 +1,10 @@
+panel,model,R2 (printed in panel),RMSE (printed in panel)
+1,ARIMA,0.7134,0.3045
+2,XGBoost,0.8246,0.2317
+3,LightGBM,0.8358,0.2249
+4,LSTM,0.8517,0.2135
+5,TCN,0.8693,0.2016
+6,Transformer,0.8871,0.1897
+7,Attention Fusion,0.9126,0.1732
+8,Multimodal Transformer,0.9198,0.1681
+9,Proposed Method,0.9416,0.1457
