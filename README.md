@@ -34,11 +34,31 @@ The simulation and randomness sentences in the paper concern training ("random m
 
 ```python
 import numpy as np
+
+# Noise SD of the Predicted Value axis, one per panel:
+# ARIMA, XGBoost, LightGBM, LSTM, TCN, Transformer, Attention Fusion, Multimodal Transformer, Proposed Method
+s = [0.248583, 0.207635, 0.193195, 0.189416, 0.171501, 0.163214, 0.147736, 0.149166, 0.128234]
+
+# Axis map of each panel, PDF points = A + B * value (page 22 grid lines), as (A, B)
+y_map = [(160.75610351562503, -29.623975481305827), (161.9788011823382, -27.012684413365),
+         (166.94676862444194, -31.76260375976562), (298.42612893240795, -27.89921896798272),
+         (293.4960501534598, -27.4782191685268), (293.7175707135882, -28.552411760602737),
+         (434.75806535993297, -31.226715087890614), (431.5669853573753, -24.148876371837822),
+         (435.6996954055058, -32.31619349888391)]       # True Value, vertical axis
+x_map = [(211.48634883335654, 29.623967851911267), (344.008056640625, 27.01269531250006),
+         (472.7845284598214, 31.7625994001116), (207.7369130452474, 27.899215698242195),
+         (346.41138712565095, 27.478240966796946), (479.9343159993487, 28.552398681640728),
+         (205.32556152343744, 31.226719447544642), (342.2610534667968, 24.14888610839847),
+         (471.8727882021948, 32.316190011160714)]       # Predicted Value, horizontal axis
+
 np.random.seed(42)
-for panel in range(9):                       # ARIMA, XGBoost, ..., Proposed Method
-    true  = np.random.normal(1.0, 0.5, 200)  # True Value, vertical axis
-    noise = np.random.normal(0.0, s[panel], 200)
-    pred  = true + noise                     # Predicted Value, horizontal axis
+for panel in range(9):
+    true = np.random.normal(1.0, 0.5, 200)              # True Value, data units (stream 400*panel + 0-199)
+    noise = np.random.normal(0.0, s[panel], 200)        # noise (stream 400*panel + 200-399)
+    pred = true + noise                                 # Predicted Value, data units
+    y_pt = y_map[panel][0] + y_map[panel][1] * true     # True Value y-coordinate, PDF pt
+    x_pt = x_map[panel][0] + x_map[panel][1] * pred     # Predicted Value x-coordinate, PDF pt
+    print(panel + 1, y_pt[:3], x_pt[:3])
 ```
 
 - The nine panels use consecutive blocks of 400 draws from one seeded stream: the True Values of panel 1 are stream positions 0-199, panel 2 400-599, and so on to panel 9 at 3200-3399 (`checks.py`, check 3). The 200 draws between them are the noise of the Predicted Values.
