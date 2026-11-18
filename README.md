@@ -13,6 +13,10 @@
 Yufei Li, Junxian Zhao, Yi Wei, Xichen Wang, Yaqing Yang, Yang Yang, Yan Zhan. "A Multisource Hardware Sensing Signal Fusion Network for Robust State Prediction and Anomaly Perception". *Sensors* 2026, 26(13), 4234.
 DOI: [10.3390/s26134234](https://doi.org/10.3390/s26134234). Europe PMC: [PMC13363717](https://europepmc.org/article/PMC/PMC13363717).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 Figure 4 (PDF page 22) has nine scatter panels, one per method: ARIMA, XGBoost, LightGBM, LSTM, TCN, Transformer, Attention Fusion, Multimodal Transformer, Proposed Method. Each panel plots 200 points with "True Value" on the vertical axis and "Predicted Value" on the horizontal axis, plus the printed `R2` and `RMSE`. The paper says of the figure:
@@ -190,7 +194,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Funding). "This research received no external funding."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
