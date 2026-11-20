@@ -102,6 +102,18 @@ The published values are marker centres read from the vector PDF (`extract_figur
 <tr><td>9 Proposed Method</td><td>199</td><td>409.9177</td><td>409.9178</td><td>-1.31e-04</td><td>496.7119</td><td>496.7120</td><td>-1.03e-04</td></tr>
 </table>
 
+## Figure overlays
+
+Red ring: a published dot the generator reproduces. Black `+`: the generated value, at the generated Predicted Value (horizontal) and True Value (vertical) positions on the page. Grey ring: a dot that is not reproduced (none here; `python make_overlays.py`).
+
+![Figure 4: 1800 of 1800 points reproduced](overlays/figure_4_overlay.png)
+
+Figure 4 of Li et al. 2026 (CC BY 4.0), with markers added.
+
+![Figure 4, panel 1 (ARIMA), close-up: 200 of 200 points reproduced](overlays/figure_4_zoom_arima.png)
+
+Figure 4 (panel 1) of Li et al. 2026 (CC BY 4.0), with markers added.
+
 ## Supporting observations
 
 `python checks.py` prints all numbers below.
@@ -202,6 +214,7 @@ cover the rest of the reproduction.
 | `checks.py` | the supporting observations |
 | `compare.csv` | published, generated and difference per coordinate |
 | `requirements.txt`, `.gitignore` | `numpy`; `sources/` is not committed |
+| `make_overlays.py`, `overlays/` | the figure overlays above (PyMuPDF, matplotlib; reads `compare.csv` and `sources/sensors-26-04234.pdf`) |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, and the `compare.csv` they write |
 
 ## Run
@@ -210,6 +223,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py           # optional: redraws overlays/ (needs the same PDF)
 cd rngdetect_replay_kit && python replay.py
 ```
 
